@@ -1,9 +1,9 @@
 [phases.setup]
-nixPkgs = ["python312", "tesseract"]
+nixPkgs = ["...", "tesseract"]
 
 [phases.install]
 cmds = [
-  "python -m venv /opt/venv",
+  "python3 -m venv /opt/venv",
   "/opt/venv/bin/pip install --upgrade pip",
   "/opt/venv/bin/pip install -r requirements.txt",
   "/opt/venv/bin/python -m spacy download en_core_web_sm"
