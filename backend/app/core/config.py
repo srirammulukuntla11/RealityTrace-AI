@@ -38,8 +38,12 @@ class Settings(BaseSettings):
 
     @property
     def allowed_origins_list(self) -> List[str]:
-        """Parse comma-separated CORS origins into a clean list."""
-        return [origin.strip() for origin in self.ALLOWED_ORIGINS.split(",") if origin.strip()]
+        """Parse comma-separated CORS origins into a clean list without trailing slashes."""
+        return [
+            origin.strip().rstrip("/")
+            for origin in self.ALLOWED_ORIGINS.split(",")
+            if origin.strip().rstrip("/")
+        ]
 
     @property
     def upload_path(self) -> Path:
