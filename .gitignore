@@ -1,0 +1,30 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Private uploaded evidence (never commit uploaded files)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Temporary and log files
+*.log
+tmp/
+temp/
+.DS_Store
+Thumbs.db

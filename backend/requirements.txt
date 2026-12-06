@@ -1,0 +1,28 @@
+# Stage 1 Core Backend Dependencies
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic==2.11.4
+pydantic-settings==2.9.1
+pymongo==4.12.1
+dnspython>=2.6.0
+python-dotenv==1.1.0
+python-multipart==0.0.20
+
+# Stage 4: Document Extraction & OCR
+pymupdf>=1.25.0,<1.27
+pytesseract>=0.3.13
+pillow>=11.0.0
+
+# Stage 5: NLP & Timestamp Intelligence
+spacy>=3.8.0,<3.9
+dateparser>=1.2.0
+
+# Stage 6-9: Correlation, Graph & PDF Reporting
+rapidfuzz>=3.12.0
+scikit-learn>=1.6.0
+networkx>=3.4.0
+reportlab>=4.3.0
+
+# Testing
+pytest==8.3.5
+httpx==0.28.1

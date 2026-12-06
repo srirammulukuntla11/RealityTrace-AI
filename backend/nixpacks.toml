@@ -1,0 +1,13 @@
+[phases.setup]
+nixPkgs = ["python312", "tesseract"]
+
+[phases.install]
+cmds = [
+  "python -m venv /opt/venv",
+  "/opt/venv/bin/pip install --upgrade pip",
+  "/opt/venv/bin/pip install -r requirements.txt",
+  "/opt/venv/bin/python -m spacy download en_core_web_sm"
+]
+
+[start]
+cmd = "/opt/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
